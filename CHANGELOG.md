@@ -19,6 +19,8 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Thẻ sản phẩm hiển thị giá thuê tại web bằng 88% giá thuê hiện tại trên cả máy tính và điện thoại.
+
 - Bộ lọc Màu sắc và Loại váy hiển thị tên lựa chọn bằng tiếng Anh và tiếng Hàn trên trang danh sách sản phẩm.
 
 - **Commit `package-lock.json`:** CI và Docker build cài đúng phiên bản dependency như máy dev (trước đây thiếu lockfile nên CI cài plugin ESLint mới hơn và lệch mốc lint). Thêm / nâng dependency thì commit lockfile cùng thay đổi.
