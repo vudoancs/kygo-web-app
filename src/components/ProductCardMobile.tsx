@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Product } from '../data/products';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ProductImage } from './ProductImage';
+import { formatVndPrice } from '@/libs/format-price';
 import { ProductPriceLine } from './ProductPriceLine';
 
 interface ProductCardMobileProps {
@@ -68,7 +69,7 @@ const ProductCardMobile: React.FC<ProductCardMobileProps> = ({ product }) => {
 
       {/* Promotion Text */}
       <p className="text-[10px] text-[#b8465f]">
-        {t('products.webBookingDiscount')}
+        {t('products.webRentalPrice')}: {formatVndPrice(Math.round(product.rentPricePerDay * 0.88))}
       </p>
     </Link>
   );

@@ -6,6 +6,7 @@ import { Heart, Plus } from 'lucide-react';
 import { Product } from '../data/products';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ProductImage } from './ProductImage';
+import { formatVndPrice } from '@/libs/format-price';
 import { ProductPriceLine } from './ProductPriceLine';
 
 interface ProductCardProps {
@@ -115,7 +116,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {/* Promotion Text */}
         <p className="text-[9px] lg:text-[10px] text-[#b8465f] mb-2 lg:mb-3">
-          {t('products.webBookingDiscount')}
+          {t('products.webRentalPrice')}: {formatVndPrice(Math.round(product.rentPricePerDay * 0.88))}
         </p>
 
         {/* Add to Cart Button */}
