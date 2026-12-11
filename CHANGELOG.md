@@ -15,6 +15,8 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Quay lại từ chi tiết sản phẩm sẽ mở đúng trang danh sách đã xem.
+
 - **Đăng nhập bằng tài khoản nội bộ:** backend giờ từ chối tài khoản web-admin (nhân viên) ở website bằng 403; màn đăng nhập báo rõ "Tài khoản nội bộ không dùng để đăng nhập website…" thay vì lỗi chung. Đăng nhập Google hiện thông báo từ backend. Web-app không cần gửi header `X-Kygo-Client` (thiếu header = `web`).
 
 ### Changed
