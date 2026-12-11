@@ -63,7 +63,6 @@ const ProductListing = () => {
   const searchParams = useSearchParams();
   const searchParamsString = searchParams.toString();
   const skipUrlReadRef = useRef(false);
-  const urlHydratedRef = useRef(true);
   const { t, language } = useLanguage();
   const isApi = isPublicApiConfigured();
   const onPromotionParam = searchParams.get('onPromotion');
@@ -83,7 +82,9 @@ const ProductListing = () => {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
+  const pageParam = searchParams.get('page') ?? '';
+  const parsedPage = Number(pageParam);
+  const currentPage = /^[1-9]\d*$/.test(pageParam) && Number.isSafeInteger(parsedPage) ? parsedPage : 1;
   const productsPerPage = PRODUCTS_PER_PAGE;
 
   const categoriesQuery = useWebCategoriesQuery();
@@ -164,35 +165,6 @@ const ProductListing = () => {
     setSelectedTags((prev) => (stringArraysEqual(prev, tag) ? prev : tag));
   }, [searchParamsString, searchParams]);
 
-  useEffect(() => {
-    if (!urlHydratedRef.current) return;
-
-    const params = new URLSearchParams(searchParamsString);
-    params.delete('occasion');
-    params.delete('style');
-    params.delete('color');
-    params.delete('tag');
-
-    selectedOccasions.forEach((value) => params.append('occasion', value));
-    selectedStyles.forEach((value) => params.append('style', value));
-    selectedColors.forEach((value) => params.append('color', value));
-    selectedTags.forEach((value) => params.append('tag', value));
-
-    const nextQuery = params.toString();
-    if (nextQuery === searchParamsString) return;
-
-    skipUrlReadRef.current = true;
-    router.replace(nextQuery ? `${pathname}?${nextQuery}` : pathname, { scroll: false });
-  }, [
-    selectedOccasions,
-    selectedStyles,
-    selectedColors,
-    selectedTags,
-    pathname,
-    router,
-    searchParamsString,
-  ]);
-
   /** Chỉ commit search (gọi API) khi Enter / bấm nút tìm — không search theo từng phím. */
   const commitSearch = () => {
     const next = searchQuery.trim();
@@ -204,7 +176,6 @@ const ProductListing = () => {
     () =>
       [
         category ?? '',
-        apiCategoryForQuery?.join(',') ?? '',
         selectedOccasions.join(','),
         selectedStyles.join(','),
         selectedSizes.join(','),
@@ -222,7 +193,6 @@ const ProductListing = () => {
       ].join('|'),
     [
       category,
-      apiCategoryForQuery,
       selectedOccasions,
       selectedStyles,
       selectedSizes,
@@ -239,9 +209,38 @@ const ProductListing = () => {
     ],
   );
 
+  const previousFilters = useRef(pageResetKey);
   useEffect(() => {
-    setCurrentPage(1);
-  }, [pageResetKey]);
+    if (previousFilters.current === pageResetKey) return;
+    previousFilters.current = pageResetKey;
+
+    const params = new URLSearchParams(searchParamsString);
+    params.delete('page');
+    params.delete('occasion');
+    params.delete('style');
+    params.delete('color');
+    params.delete('tag');
+
+    selectedOccasions.forEach((value) => params.append('occasion', value));
+    selectedStyles.forEach((value) => params.append('style', value));
+    selectedColors.forEach((value) => params.append('color', value));
+    selectedTags.forEach((value) => params.append('tag', value));
+
+    const nextQuery = params.toString();
+    if (nextQuery === searchParamsString) return;
+
+    skipUrlReadRef.current = true;
+    router.replace(nextQuery ? `${pathname}?${nextQuery}` : pathname, { scroll: false });
+  }, [
+    pageResetKey,
+    selectedOccasions,
+    selectedStyles,
+    selectedColors,
+    selectedTags,
+    pathname,
+    router,
+    searchParamsString,
+  ]);
 
   const productsQuery = useProductsQuery(listQueryArgs, {
     enabled: !isOnPromotionCollection,
@@ -536,7 +535,11 @@ const ProductListing = () => {
 
   // Handle page change
   const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+    const params = new URLSearchParams(searchParamsString);
+    if (page === 1) params.delete('page');
+    else params.set('page', String(page));
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
