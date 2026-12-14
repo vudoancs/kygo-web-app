@@ -7,11 +7,9 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-- Chi tiết đơn hiển thị ngày giờ nhận và trả của từng sản phẩm thuê.
-
 ### Added
 
-- Website hỗ trợ đo lượt xem trang bằng GA4 khi cấu hình `NEXT_PUBLIC_GA_MEASUREMENT_ID` cho bản build production. Các trang tài khoản, đơn hàng và khôi phục mật khẩu được loại khỏi phép đo.
+- Số điện thoại dùng khi đặt hàng thành công được lưu vào hồ sơ tài khoản để tự điền ở lần thanh toán sau; khách có thể sửa số đã điền trước khi đặt hàng.
 
 ### Fixed
 
