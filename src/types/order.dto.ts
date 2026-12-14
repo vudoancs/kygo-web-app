@@ -21,6 +21,10 @@ export interface OrderLineDto {
   unitPrice: number;
   /** Thành tiền dòng */
   lineTotal?: number;
+  rentalStartDate?: string;
+  rentalEndDate?: string;
+  pickupTime?: string;
+  returnTime?: string;
   type?: OrderLineType;
   images?: string[];
 }
@@ -39,6 +43,7 @@ export interface OrderDto {
   total: number;
   /** Đã thanh toán (payments − refunds) */
   paidAmount?: number;
+  discount?: number;
   /** Còn lại phải thanh toán */
   remainingAmount?: number;
   createdAt: string;

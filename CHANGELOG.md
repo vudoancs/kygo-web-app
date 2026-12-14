@@ -13,10 +13,19 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Quay lại từ chi tiết sản phẩm sẽ mở đúng trang danh sách đã xem.
+
 - **Đăng nhập bằng tài khoản nội bộ:** backend giờ từ chối tài khoản web-admin (nhân viên) ở website bằng 403; màn đăng nhập báo rõ "Tài khoản nội bộ không dùng để đăng nhập website…" thay vì lỗi chung. Đăng nhập Google hiện thông báo từ backend. Web-app không cần gửi header `X-Kygo-Client` (thiếu header = `web`).
 
 ### Changed
 
+- Thẻ sản phẩm hiển thị giá thuê tại web bằng 88% giá thuê hiện tại trên cả máy tính và điện thoại.
+
+- Bộ lọc Màu sắc và Loại váy hiển thị tên lựa chọn bằng tiếng Anh và tiếng Hàn trên trang danh sách sản phẩm.
+
+- **Commit `package-lock.json`:** CI và Docker build cài đúng phiên bản dependency như máy dev (trước đây thiếu lockfile nên CI cài plugin ESLint mới hơn và lệch mốc lint). Thêm / nâng dependency thì commit lockfile cùng thay đổi.
+- **CI lint (`.github/workflows/ci.yml`):** mỗi PR / push chạy `npm run lint:ci`, fail khi số lỗi hoặc cảnh báo ESLint vượt mốc trong `.eslint-baseline.json` — code cũ giữ nguyên, nhưng không thêm vi phạm mới. Dọn bớt thì chạy `node scripts/lint-baseline.mjs --update` để hạ mốc.
+- **Lint:** cảnh báo `no-console` (trừ `warn`/`error`); để mức cảnh báo vì `ProductCard` còn một `console.log` giữ chỗ cho nút thêm giỏ hàng.
 - Không còn hiện data mẫu khi gọi API thất bại (hoặc chưa cấu hình `NEXT_PUBLIC_API_URL`): `/products` (danh sách, filter brand/tag), `/product/[id]` (chi tiết, lịch thuê, SP tương tự), Home (Hàng mới / Nổi bật), `/events`, `/style-tips` hiện `QueryErrorCard` ("Không tải được dữ liệu" + nút "Tải lại" gọi `refetch`). Bỏ banner "đang hiển thị dữ liệu mẫu". `/product/[id]` lỗi 404 → "Không tìm thấy sản phẩm", lỗi khác → card lỗi. Menu header và chip danh mục tĩnh giữ nguyên.
 - `/post/[slug]`: lỗi tải (mạng / 5xx) hiện "Không tải được bài viết" thay vì "Không tìm thấy bài viết" (chỉ 404).
 - `/events/[slug]` và `/style-tips/[id]` chuyển hướng vĩnh viễn (308) sang `/post/[slug]` (bài viết CMS).
@@ -31,6 +40,7 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 - Trang `/account/profile` (**Thông tin tài khoản**; link trong menu mobile, "Đơn hàng của tôi" và nút quay lại của trang Đổi mật khẩu): ảnh đại diện (xem trước trước khi lưu, đổi / gỡ; JPEG/PNG/WebP, giới hạn theo `avatarPolicy` backend; tài khoản Google: ảnh tải lên thay ảnh Google, gỡ → dùng lại ảnh Google), họ tên (bắt buộc), email chỉ đọc kèm giải thích, SĐT (chuẩn hoá như backend), quốc gia / tỉnh-thành / quận-huyện. Mục "Đăng nhập và bảo mật": phương thức đăng nhập; có mật khẩu → link Đổi mật khẩu, chỉ Google → hướng dẫn Google. "Lưu thay đổi" / "Hủy" (tắt khi không đổi hoặc đang lưu), lỗi cạnh field (client + `fieldErrors` backend), giữ giá trị khi lỗi, cảnh báo `beforeunload` khi có thay đổi chưa lưu, thông báo "Cập nhật thông tin tài khoản thành công.". Sau khi lưu cập nhật app-state → avatar ở header + tên/ảnh trong menu mobile. API: `GET/PATCH /auth/me`, `POST/DELETE /auth/me/avatar`.
 - HTTP client giữ `fieldErrors` trong `HttpError.body`.
+- Hiển thị ưu đãi đặt web 12% trên thẻ sản phẩm, giỏ hàng và thanh toán. Giá thuê 1 ngày không cộng thêm ưu đãi này.
 - Trang `/account/change-password` (**Đổi mật khẩu**; link từ "Đơn hàng của tôi" và menu mobile khi đã đăng nhập): mật khẩu hiện tại / mới / xác nhận, hiện/ẩn, `autocomplete` `current-password` / `new-password`, chính sách 8–12 ký tự không khoảng trắng và khác mật khẩu hiện tại, chặn gửi trùng khi đang xử lý, cảnh báo đăng xuất khỏi mọi thiết bị. Lỗi theo `code` backend (sai mật khẩu hiện tại, mật khẩu không hợp lệ, quá nhiều lần thử). Tài khoản chỉ Google (`hasPassword=false`) → hướng dẫn đăng nhập Google thay cho form. Thành công → xoá token, app-state, cache react-query và form, chuyển `/login?passwordChanged=1` ("Đổi mật khẩu thành công. Vui lòng đăng nhập lại."). API: `POST /auth/change-password`, `GET /auth/password-status`.
 
 

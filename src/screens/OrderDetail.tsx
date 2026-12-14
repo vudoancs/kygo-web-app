@@ -242,6 +242,12 @@ const OrderDetail = () => {
                         </span>
                       </div>
                       <p className="text-sm text-gray-600 mt-1">Số lượng: {line.quantity}</p>
+                      {line.rentalStartDate && line.rentalEndDate && (
+                        <div className="mt-1 text-sm text-gray-600">
+                          <div>Nhận {new Date(line.rentalStartDate).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })} {line.pickupTime}</div>
+                          <div>Trả {new Date(line.rentalEndDate).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })} {line.returnTime}</div>
+                        </div>
+                      )}
                     </div>
                     <div className="text-right">
                       <p className="font-semibold text-gray-900">{formatPrice(line.unitPrice)}</p>
@@ -266,6 +272,12 @@ const OrderDetail = () => {
                   {formatPrice(orderQuery.data.total)}
                 </span>
               </div>
+              {!!orderQuery.data.discount && (
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">Giảm giá đơn hàng</span>
+                  <span>−{formatPrice(orderQuery.data.discount)}</span>
+                </div>
+              )}
               <div className="flex items-center justify-between text-sm">
                 <span className="text-gray-600">Đã thanh toán</span>
                 <span className="font-semibold text-emerald-700">
