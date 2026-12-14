@@ -193,7 +193,7 @@ const Checkout = () => {
         toast.error('Đơn hàng đã được đặt, nhưng chưa lưu được số điện thoại cho lần sau. Vui lòng cập nhật trong Thông tin tài khoản.');
       }
 
-      setSuccessSummary(snapshot);
+      setSuccessSummary({ ...snapshot, total: order.total });
       setSuccessOpen(true);
       clearCart();
     } catch (err) {
