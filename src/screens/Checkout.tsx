@@ -6,7 +6,9 @@ import { CreditCard, Wallet, Building2, MapPin, User as UserIcon } from 'lucide-
 import { useAppContext } from '@/modules/app-state';
 import { checkoutWeb } from '@/services/orders.service';
 import { fetchMyProfile } from '@/services/users.service';
+import { normalizePhone, PROFILE_RULES, updateMyAccount } from '@/modules/auth/my-profile.service';
 import { getErrorMessage, HttpError } from '@/services/http/errors';
+import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import { useCartPriceRefresh } from '@/hooks/use-cart-price-refresh';
 import { productKeys } from '@/hooks/use-products-query';
@@ -35,7 +37,7 @@ const Checkout = () => {
     district: '',
     notes: '',
   });
-  const [phoneLocked, setPhoneLocked] = useState(Boolean(user?.phoneNumber?.trim()));
+  const phoneEditedRef = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const [successOpen, setSuccessOpen] = useState(false);
   const [successSummary, setSuccessSummary] = useState<OrderSuccessSummary | null>(null);
@@ -50,6 +52,7 @@ const Checkout = () => {
 
   useEffect(() => {
     if (!user) return;
+    phoneEditedRef.current = false;
     let cancelled = false;
     const currentUser = user;
     fetchMyProfile()
@@ -61,10 +64,9 @@ const Checkout = () => {
         setFormData((prev) => ({
           ...prev,
           email: email || prev.email,
-          phone: phone || prev.phone,
+          phone: phoneEditedRef.current ? prev.phone : phone || prev.phone,
           name: name || prev.name,
         }));
-        setPhoneLocked(Boolean(phone));
         if (phone && phone !== currentUser.phoneNumber) {
           login({
             ...currentUser,
@@ -79,9 +81,8 @@ const Checkout = () => {
         setFormData((prev) => ({
           ...prev,
           email: currentUser.email || prev.email,
-          phone: currentUser.phoneNumber || prev.phone,
+          phone: phoneEditedRef.current ? prev.phone : currentUser.phoneNumber || prev.phone,
         }));
-        setPhoneLocked(Boolean(currentUser.phoneNumber?.trim()));
       });
     return () => {
       cancelled = true;
@@ -108,7 +109,7 @@ const Checkout = () => {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     if (name === 'email') return;
-    if (name === 'phone' && phoneLocked) return;
+    if (name === 'phone') phoneEditedRef.current = true;
     setFormData({
       ...formData,
       [name]: value,
@@ -148,6 +149,13 @@ const Checkout = () => {
       return;
     }
 
+    const phone = formData.phone.trim();
+    const normalizedPhone = normalizePhone(phone);
+    if (!PROFILE_RULES.phoneInputPattern.test(phone) || !PROFILE_RULES.phoneNormalizedPattern.test(normalizedPhone)) {
+      alert('Số điện thoại không hợp lệ. Vui lòng kiểm tra lại.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       const snapshot: OrderSuccessSummary = {
@@ -182,6 +190,13 @@ const Checkout = () => {
         city: formData.city || undefined,
         district: formData.district || undefined,
       });
+
+      try {
+        const profile = await updateMyAccount({ phoneNumber: normalizedPhone });
+        login({ ...user, phoneNumber: profile.phoneNumber });
+      } catch {
+        toast.error('Đơn hàng đã được đặt, nhưng chưa lưu được số điện thoại cho lần sau. Vui lòng cập nhật trong Thông tin tài khoản.');
+      }
 
       setSuccessSummary(snapshot);
       setSuccessOpen(true);
@@ -275,9 +290,7 @@ const Checkout = () => {
                     value={formData.phone}
                     onChange={handleInputChange}
                     required
-                    readOnly={phoneLocked}
-                    disabled={phoneLocked}
-                    className={phoneLocked ? lockedInputClass : inputClass}
+                    className={inputClass}
                   />
                 </div>
                 <div className="md:col-span-2">
