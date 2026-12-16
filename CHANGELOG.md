@@ -7,6 +7,10 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Chi tiết đơn hàng hiển thị khoản giảm giá trước tổng thanh toán để dễ đối chiếu số tiền cuối cùng.
+
 ### Added
 
 - Số điện thoại dùng khi đặt hàng thành công được lưu vào hồ sơ tài khoản để tự điền ở lần thanh toán sau; khách có thể sửa số đã điền trước khi đặt hàng.

@@ -266,18 +266,18 @@ const OrderDetail = () => {
             </div>
 
             <div className="mt-6 pt-4 border-t border-gray-200 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Tổng thanh toán</span>
-                <span className="text-lg font-bold text-[#b8465f]">
-                  {formatPrice(orderQuery.data.total)}
-                </span>
-              </div>
               {!!orderQuery.data.discount && (
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-gray-600">Giảm giá đơn hàng</span>
                   <span>−{formatPrice(orderQuery.data.discount)}</span>
                 </div>
               )}
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-600">Tổng thanh toán</span>
+                <span className="text-lg font-bold text-[#b8465f]">
+                  {formatPrice(orderQuery.data.total)}
+                </span>
+              </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-gray-600">Đã thanh toán</span>
                 <span className="font-semibold text-emerald-700">
