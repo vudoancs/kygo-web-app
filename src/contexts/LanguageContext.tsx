@@ -1,13 +1,15 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { Globe } from 'lucide-react';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 export const languages = [
-  { code: 'vi', name: 'Tiếng Việt' },
-  { code: 'en', name: 'English' },
-  { code: 'ko', name: '한국어' },
-  { code: 'ru', name: 'Русский' },
-  { code: 'uk', name: 'Українська' },
+  { code: 'vi', name: 'Tiếng Việt', prompt: 'Chọn ngôn ngữ' },
+  { code: 'en', name: 'English', prompt: 'Choose your language' },
+  { code: 'ko', name: '한국어', prompt: '언어 선택' },
+  { code: 'ru', name: 'Русский', prompt: 'Выберите язык' },
+  { code: 'uk', name: 'Українська', prompt: 'Виберіть мову' },
 ] as const;
 
 export type Language = (typeof languages)[number]['code'];
@@ -23,11 +25,21 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>('vi');
 
+  const [pickerLocale, setPickerLocale] = useState<(typeof languages)[number] | null>(null);
+
   useEffect(() => {
-    const saved = localStorage.getItem('language');
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem('language');
+    } catch {
+      // Storage may be disabled by browser privacy settings.
+    }
     const match = languages.find(({ code }) => code === saved);
     if (match) {
       setLanguageState(match.code);
+    } else {
+      const browserLanguage = navigator.language.split('-')[0];
+      setPickerLocale(languages.find(({ code }) => code === browserLanguage) ?? languages[1]);
     }
   }, []);
 
@@ -36,7 +48,12 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   }, [language]);
 
   const setLanguage = (lang: Language) => {
-    localStorage.setItem('language', lang);
+    try {
+      localStorage.setItem('language', lang);
+    } catch {
+      // Keep the selection in memory when storage is unavailable.
+    }
+    setPickerLocale(null);
     setLanguageState(lang);
   };
 
@@ -54,6 +71,33 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
       {children}
+      {pickerLocale && (
+        <Dialog open onOpenChange={(open) => { if (!open) setLanguage(language); }}>
+          <DialogContent
+            aria-describedby={undefined}
+            className="max-h-[90dvh] overflow-y-auto rounded-2xl sm:max-w-sm"
+          >
+            <Globe aria-hidden className="mx-auto h-8 w-8 text-[#b8465f]" />
+            <DialogTitle lang={pickerLocale.code} className="text-center">
+              {pickerLocale.prompt}
+            </DialogTitle>
+            <div className="grid gap-2">
+              {languages.map(({ code, name }) => (
+                <button
+                  type="button"
+                  key={code}
+                  lang={code}
+                  onClick={() => setLanguage(code)}
+                  className="flex items-center justify-between rounded-xl border px-4 py-3 font-medium hover:border-[#b8465f] hover:bg-rose-50 focus-visible:outline-[#b8465f]"
+                >
+                  {name}
+                  <span aria-hidden className="text-xs uppercase text-gray-500">{code}</span>
+                </button>
+              ))}
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </LanguageContext.Provider>
   );
 };
