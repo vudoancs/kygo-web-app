@@ -15,6 +15,7 @@ import {
   defaultRentalCalendarQueryRange,
   toUtcMidnightIsoFromVnDate,
   addDaysToYmd,
+  hasRentalConflict,
   DEFAULT_PICKUP_TIME,
   DEFAULT_RETURN_TIME,
 } from '@/libs/vn-date';
@@ -111,8 +112,6 @@ const ProductDetail = () => {
     return d;
   };
 
-  const toLocalIsoDate = (date: Date) => ymdInVn(date);
-
   const rentalCalendarData = useMemo(() => {
     return rentalCalendarQuery.data ?? detailQuery.data?.rentalCalendar ?? null;
   }, [rentalCalendarQuery.data, detailQuery.data?.rentalCalendar]);
@@ -147,10 +146,8 @@ const ProductDetail = () => {
   useEffect(() => {
     // Nếu đổi số ngày làm khoảng ngày bị trùng unavailableDates → yêu cầu chọn lại.
     if (!rentStartDate) return;
-    const totalDays = Math.max(rentDuration, 1);
-    const blocked = Array.from({ length: totalDays }).some((_, i) =>
-      unavailableSet.has(toLocalIsoDate(addDays(rentStartDate, i))),
-    );
+    const start = ymdInVn(rentStartDate);
+    const blocked = hasRentalConflict(start, addDaysToYmd(start, Math.max(0, rentDuration - 1)), unavailableSet);
 
     if (blocked) {
       setRentStartDate(null);
@@ -544,10 +541,8 @@ const ProductDetail = () => {
                     return;
                   }
 
-                  const totalDays = Math.max(rentDuration, 1);
-                  const blocked = Array.from({ length: totalDays }).some((_, i) =>
-                    unavailableSet.has(toLocalIsoDate(addDays(date, i))),
-                  );
+                  const start = ymdInVn(date);
+                  const blocked = hasRentalConflict(start, addDaysToYmd(start, Math.max(0, rentDuration - 1)), unavailableSet);
 
                   if (blocked) {
                     alert(

@@ -59,3 +59,11 @@ export function defaultRentalCalendarQueryRange(): { fromDate: string; toDate: s
   const toDate = `${endYear}-${String(endMonth).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
   return { fromDate, toDate };
 }
+
+/** Ngày trả được giao cho khách khác, trừ khi nhận và trả cùng ngày. */
+export function hasRentalConflict(start: string, end: string, unavailable: Iterable<string>): boolean {
+  for (const day of unavailable) {
+    if (day === start || (day > start && day < end)) return true;
+  }
+  return false;
+}
