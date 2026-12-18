@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { hasRentalConflict } from '@/libs/vn-date';
 import Link from 'next/link';
 import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { SlidersHorizontal, Calendar, ChevronLeft, ChevronRight, Search, Palette, Shirt } from 'lucide-react';
@@ -406,13 +407,7 @@ const ProductListing = () => {
           if (!product.unavailableDates || product.unavailableDates.length === 0) {
             return true;
           }
-          const start = new Date(startDate);
-          const end = new Date(endDate);
-          const hasConflict = product.unavailableDates.some(unavailableDate => {
-            const checkDate = new Date(unavailableDate);
-            return checkDate >= start && checkDate <= end;
-          });
-          return !hasConflict;
+          return !hasRentalConflict(startDate, endDate, product.unavailableDates);
         });
       }
 
