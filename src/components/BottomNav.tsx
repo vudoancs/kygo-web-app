@@ -10,32 +10,32 @@ import { useLanguage } from '../contexts/LanguageContext';
 const BottomNav = () => {
   const pathname = usePathname();
   const { cart, user } = useAppContext();
-  const { language } = useLanguage();
+  const { t } = useLanguage();
 
   const navItems = [
     {
-      label: language === 'vi' ? 'Trang chủ' : language === 'en' ? 'Home' : '홈',
+      label: t('nav.home'),
       path: '/',
       icon: Home,
     },
     {
-      label: language === 'vi' ? 'Tìm kiếm' : language === 'en' ? 'Search' : '검색',
+      label: t('listing.search'),
       path: '/products',
       icon: Search,
     },
     {
-      label: language === 'vi' ? 'Giỏ hàng' : language === 'en' ? 'Cart' : '장바구니',
+      label: t('nav.cart'),
       path: '/cart',
       icon: ShoppingCart,
       badge: cart.length,
     },
     {
-      label: language === 'vi' ? 'Thanh lý' : language === 'en' ? 'Sale' : '세일',
+      label: t('interface.sale'),
       path: '/products?filter=sale',
       icon: Tag,
     },
     {
-      label: language === 'vi' ? 'Tài khoản' : language === 'en' ? 'Account' : '계정',
+      label: t('interface.account'),
       path: user ? '/my-orders' : '/login',
       icon: User,
     },

@@ -11,7 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { QueryErrorCard } from '@/components/feedback/query-error-card';
 
 const StyleTips = () => {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const api = isPublicApiConfigured();
   const cmsQuery = useCmsPostsQuery({
     categoryCode: CMS_CATEGORY_CODES.BEAUTY_TIPS,
@@ -19,7 +19,7 @@ const StyleTips = () => {
     enabled: api,
   });
 
-  const locale = language === 'vi' ? 'vi-VN' : language === 'en' ? 'en-US' : 'ko-KR';
+  const locale = t('interface.locale');
   const listHref = getCmsCategoryPublicHref(CMS_CATEGORY_CODES.BEAUTY_TIPS);
 
   const cmsItems = cmsQuery.data?.items ?? [];
@@ -169,11 +169,7 @@ const StyleTips = () => {
     if (cmsEmpty) {
       return (
         <p className="py-12 text-center text-gray-600">
-          {language === 'vi'
-            ? 'Chưa có bài viết trong mục này.'
-            : language === 'en'
-              ? 'No articles in this section yet.'
-              : '이 섹션에 아직 글이 없습니다.'}
+          {t('interface.emptyArticles')}
         </p>
       );
     }

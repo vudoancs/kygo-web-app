@@ -11,7 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { QueryErrorCard } from '@/components/feedback/query-error-card';
 
 const EventsList = () => {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
 
   const api = isPublicApiConfigured();
@@ -26,7 +26,7 @@ const EventsList = () => {
   const cmsEmpty = api && cmsQuery.isSuccess && cmsItems.length === 0;
   const cmsFailed = !api || cmsQuery.isError;
 
-  const locale = language === 'vi' ? 'vi-VN' : language === 'en' ? 'en-US' : 'ko-KR';
+  const locale = t('interface.locale');
   const listHref = getCmsCategoryPublicHref(CMS_CATEGORY_CODES.EVENTS_HOA_KHOI);
 
   const filteredCms = useMemo(() => {
@@ -57,11 +57,7 @@ const EventsList = () => {
         <div className="py-20 text-center">
           <Award className="mx-auto mb-4 h-16 w-16 text-gray-300" />
           <p className="text-lg text-gray-500">
-            {language === 'vi'
-              ? 'Chưa có bài viết trong mục này.'
-              : language === 'en'
-                ? 'No articles in this section yet.'
-                : '이 섹션에 아직 글이 없습니다.'}
+            {t('interface.emptyArticles')}
           </p>
         </div>
       );
@@ -170,29 +166,11 @@ const EventsList = () => {
 
           {cmsFailed ? null : (
             <p className="mx-auto max-w-2xl text-center text-sm text-gray-500">
-              {language === 'vi' ? (
-                <>
-                  <Clock className="mb-1 mr-1 inline h-4 w-4 align-text-bottom" />
-                  Tìm theo tiêu đề hoặc mô tả bài viết.{' '}
-                  <Link href={listHref} className="font-semibold text-[#b8465f] hover:underline">
-                    Xem tất cả
-                  </Link>
-                </>
-              ) : language === 'en' ? (
-                <>
-                  Search by title or excerpt.{' '}
-                  <Link href={listHref} className="font-semibold text-[#b8465f] hover:underline">
-                    View all
-                  </Link>
-                </>
-              ) : (
-                <>
-                  제목 또는 요약으로 검색.{' '}
-                  <Link href={listHref} className="font-semibold text-[#b8465f] hover:underline">
-                    전체 보기
-                  </Link>
-                </>
-              )}
+              <Clock className="mb-1 mr-1 inline h-4 w-4 align-text-bottom" />
+              {t('interface.searchHint')}{' '}
+              <Link href={listHref} className="font-semibold text-[#b8465f] hover:underline">
+                {t('common.viewAll')}
+              </Link>
             </p>
           )}
         </div>

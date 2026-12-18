@@ -15,7 +15,7 @@ const Cart = () => {
   const { cart, removeFromCart } = useAppContext();
   const priceRefresh = useCartPriceRefresh();
   const router = useRouter();
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const [discountCode, setDiscountCode] = useState('');
 
   const formatPrice = (price: number) => {
@@ -114,7 +114,7 @@ const Cart = () => {
                         <span className="text-gray-700 font-medium">{t('cart.pickupTime')}:</span>
                         <span className="text-gray-900 font-semibold">
                           {pickupTime} - {startDate.toLocaleDateString(
-                            language === 'vi' ? 'vi-VN' : language === 'en' ? 'en-US' : 'ko-KR'
+                            t('interface.locale')
                           )}
                         </span>
                       </div>
@@ -122,7 +122,7 @@ const Cart = () => {
                         <span className="text-gray-700 font-medium">{t('cart.returnTime')}:</span>
                         <span className="text-gray-900 font-semibold">
                           {returnTime} - {returnDate.toLocaleDateString(
-                            language === 'vi' ? 'vi-VN' : language === 'en' ? 'en-US' : 'ko-KR'
+                            t('interface.locale')
                           )}
                         </span>
                       </div>
@@ -165,7 +165,7 @@ const Cart = () => {
                   type="text"
                   value={discountCode}
                   onChange={(e) => setDiscountCode(e.target.value)}
-                  placeholder={language === 'vi' ? 'Nhập mã giảm giá' : language === 'en' ? 'Enter discount code' : '할인 코드 입력'}
+                  placeholder={t('interface.promoInput')}
                   className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#b8465f]/20 focus:border-[#b8465f] text-sm"
                 />
                 <button
