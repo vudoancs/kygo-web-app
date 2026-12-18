@@ -70,16 +70,16 @@ export const styleApiValueById: Record<string, string> = {
 };
 
 // Localization helpers
-type Language = 'vi' | 'en' | 'ko';
+import type { Language } from '@/contexts/LanguageContext';
 
 export const getLocalizedOccasions = (language: Language) => {
   const translations: Record<string, Record<Language, string>> = {
-    'cong-so': { vi: 'Công sở', en: 'Office', ko: '사무실' },
-    'da-hoi': { vi: 'Dạ hội', en: 'Evening', ko: '이브닝' },
-    'du-tiec': { vi: 'Dự tiệc', en: 'Party', ko: '파티' },
-    'cuoc-thi': { vi: 'Cuộc thi', en: 'Contest', ko: '대회' },
-    'dam-cuoi': { vi: 'Đám cưới', en: 'Wedding', ko: '결혼식' },
-    'hen-ho': { vi: 'Hẹn hò – dạo phố', en: 'Dating & Street', ko: '데이트 & 산책' },
+    'cong-so': { vi: 'Công sở', en: 'Office', ko: '사무실', uk: 'Офіс', ru: 'Офис' },
+    'da-hoi': { vi: 'Dạ hội', en: 'Evening', ko: '이브닝', uk: 'Вечір', ru: 'Вечер' },
+    'du-tiec': { vi: 'Dự tiệc', en: 'Party', ko: '파티', uk: 'Вечірка', ru: 'Вечеринка' },
+    'cuoc-thi': { vi: 'Cuộc thi', en: 'Contest', ko: '대회', uk: 'Конкурс', ru: 'Конкурс' },
+    'dam-cuoi': { vi: 'Đám cưới', en: 'Wedding', ko: '결혼식', uk: 'Весілля', ru: 'Свадьба' },
+    'hen-ho': { vi: 'Hẹn hò – dạo phố', en: 'Dating & Street', ko: '데이트 & 산책', uk: 'Побачення та прогулянки', ru: 'Свидания и прогулки' },
   };
   
   return occasions.map(o => ({
@@ -90,12 +90,12 @@ export const getLocalizedOccasions = (language: Language) => {
 
 export const getLocalizedStyles = (language: Language) => {
   const translations: Record<string, Record<Language, string>> = {
-    'ca-tinh': { vi: 'Cá tính', en: 'Unique', ko: '개성있는' },
-    'cong-chua': { vi: 'Công chúa', en: 'Princess', ko: '공주' },
-    'goi-cam': { vi: 'Gợi cảm', en: 'Sexy', ko: '섹시' },
-    'nang-dong': { vi: 'Năng động', en: 'Dynamic', ko: '활동적' },
-    'thanh-lich': { vi: 'Thanh lịch', en: 'Elegant', ko: '우아한' },
-    'noi-bat': { vi: 'Nổi bật', en: 'Standout', ko: '돋보이는' },
+    'ca-tinh': { vi: 'Cá tính', en: 'Unique', ko: '개성있는', uk: 'Оригінальний', ru: 'Оригинальный' },
+    'cong-chua': { vi: 'Công chúa', en: 'Princess', ko: '공주', uk: 'Принцеса', ru: 'Принцесса' },
+    'goi-cam': { vi: 'Gợi cảm', en: 'Sexy', ko: '섹시', uk: 'Спокусливий', ru: 'Соблазнительный' },
+    'nang-dong': { vi: 'Năng động', en: 'Dynamic', ko: '활동적', uk: 'Динамічний', ru: 'Динамичный' },
+    'thanh-lich': { vi: 'Thanh lịch', en: 'Elegant', ko: '우아한', uk: 'Елегантний', ru: 'Элегантный' },
+    'noi-bat': { vi: 'Nổi bật', en: 'Standout', ko: '돋보이는', uk: 'Яскравий', ru: 'Яркий' },
   };
   
   return styles.map(s => ({

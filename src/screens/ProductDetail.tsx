@@ -155,14 +155,10 @@ const ProductDetail = () => {
     if (blocked) {
       setRentStartDate(null);
       alert(
-        language === 'vi'
-          ? 'Số ngày thuê mới làm trùng ngày đã đặt. Vui lòng chọn lại ngày bắt đầu thuê.'
-          : language === 'en'
-            ? 'The new duration conflicts with unavailable dates. Please choose the start date again.'
-            : '변경된 기간으로 인해 예약 불가 날짜와 충돌합니다. 시작 날짜를 다시 선택해주세요.',
+        t('interface.conflict'),
       );
     }
-  }, [language, rentDuration, rentStartDate, unavailableSet]);
+  }, [t, rentDuration, rentStartDate, unavailableSet]);
 
   useEffect(() => {
     if (!product) return;
@@ -220,17 +216,13 @@ const ProductDetail = () => {
 
   const handleAddToCart = () => {
     if (!selectedSize || !selectedColor) {
-      alert(language === 'vi' ? 'Vui lòng chọn size và màu sắc' : language === 'en' ? 'Please select size and color' : '사이즈와 색상을 선택해주세요');
+      alert(t('interface.chooseVariant'));
       return;
     }
 
     if (actionType === 'rent' && (!rentStartDate || rentDuration <= 0)) {
       alert(
-        language === 'vi'
-          ? 'Vui lòng chọn ngày bắt đầu thuê và số ngày thuê'
-          : language === 'en'
-            ? 'Please select start date and duration'
-            : '시작 날짜와 기간을 선택해주세요',
+        t('interface.chooseDate'),
       );
       return;
     }
@@ -309,12 +301,12 @@ const ProductDetail = () => {
       }
       if (nav?.clipboard?.writeText) {
         await nav.clipboard.writeText(url);
-        alert(language === 'vi' ? 'Đã sao chép liên kết.' : language === 'en' ? 'Link copied.' : '링크가 복사되었습니다.');
+        alert(t('interface.copied'));
         return;
       }
       window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank', 'noopener,noreferrer');
     } catch {
-      alert(language === 'vi' ? 'Không thể chia sẻ liên kết.' : language === 'en' ? 'Unable to share.' : '공유할 수 없습니다.');
+      alert(t('interface.shareError'));
     }
   };
 
@@ -394,7 +386,7 @@ const ProductDetail = () => {
               <button
                 type="button"
                 onClick={handleToggleLike}
-                aria-label={language === 'vi' ? 'Thích' : language === 'en' ? 'Like' : '좋아요'}
+                aria-label={t('interface.like')}
                 className={`w-10 h-10 border rounded-full flex items-center justify-center transition-colors ${
                   isLiked
                     ? 'border-[#b8465f] text-[#b8465f] bg-rose-50'
@@ -406,7 +398,7 @@ const ProductDetail = () => {
               <button
                 type="button"
                 onClick={handleShare}
-                aria-label={language === 'vi' ? 'Chia sẻ' : language === 'en' ? 'Share' : '공유'}
+                aria-label={t('styleTips.share')}
                 className="w-10 h-10 border border-gray-300 rounded-full flex items-center justify-center hover:border-[#b8465f] hover:text-[#b8465f] transition-colors"
               >
                 <Share2 className="w-5 h-5" />
@@ -464,11 +456,7 @@ const ProductDetail = () => {
 
                 <div className="pt-2 pb-2 border-t border-gray-200">
                   <p className="text-xs text-[#b8465f] italic">
-                    {language === 'vi'
-                      ? '✨ Ưu đãi cho các khách hàng thân thiết, đối tác liên hệ.'
-                      : language === 'en'
-                        ? '✨ Special offers for loyal customers and partners, please contact us.'
-                        : '✨ 단골 고객 및 파트너를 위한 특별 혜택은 문의해 주세요.'}
+                    {t('interface.offers')}
                   </p>
                 </div>
               </div>
@@ -486,11 +474,7 @@ const ProductDetail = () => {
 
                 <div className="pt-2 border-t border-gray-200">
                   <p className="text-xs text-[#b8465f] italic">
-                    {language === 'vi'
-                      ? '✨ Ưu đãi cho các khách hàng thân thiết, đối tác liên hệ.'
-                      : language === 'en'
-                        ? '✨ Special offers for loyal customers and partners, please contact us.'
-                        : '✨ 단골 고객 및 파트너를 위한 특별 혜택은 문의해 주세요.'}
+                    {t('interface.offers')}
                   </p>
                 </div>
               </div>
@@ -541,11 +525,7 @@ const ProductDetail = () => {
           {actionType === 'rent' && (
           <div className="mb-6">
               <label className="block font-semibold text-gray-900 mb-3">
-                {language === 'vi'
-                  ? 'Chọn ngày bắt đầu thuê'
-                  : language === 'en'
-                    ? 'Select start date'
-                    : '시작 날짜 선택'}
+                {t('interface.startDate')}
               </label>
 
               <RentalCalendar
@@ -571,11 +551,7 @@ const ProductDetail = () => {
 
                   if (blocked) {
                     alert(
-                      language === 'vi'
-                        ? 'Khoảng ngày thuê có ngày đã được đặt. Vui lòng chọn ngày bắt đầu thuê khác.'
-                        : language === 'en'
-                          ? 'The rental range includes an unavailable day. Please choose another start date.'
-                          : '대여 기간에 예약 불가 날짜가 포함되어 있습니다. 다른 시작 날짜를 선택해주세요.',
+                      t('interface.unavailable'),
                     );
                     return;
                   }
@@ -595,7 +571,7 @@ const ProductDetail = () => {
 
               <div className="mt-4">
                 <label className="block font-semibold text-gray-900 mb-2">
-                  {language === 'vi' ? 'Số ngày thuê' : language === 'en' ? 'Rental duration' : '대여 기간'}
+                  {t('interface.duration')}
                 </label>
                 <div className="flex gap-2">
                   {[1, 2, 3].map((days) => (
@@ -612,15 +588,15 @@ const ProductDetail = () => {
                           : 'bg-white text-gray-700 border-gray-300 hover:border-[#b8465f]'
                       }`}
                     >
-                      {days} {language === 'vi' ? 'ngày' : language === 'en' ? (days > 1 ? 'days' : 'day') : '일'}
+                      {days} {language === 'en' && days === 1 ? 'day' : t('common.days')}
                       {days === 3 ? (
                         <span className="ml-2 text-xs font-semibold opacity-90">
-                          {language === 'vi' ? '(giá chuẩn)' : language === 'en' ? '(base price)' : '(기본가)'}
+                          {t('interface.basePrice')}
                         </span>
                       ) : null}
                       {days === 1 ? (
                         <span className="ml-2 text-xs font-semibold opacity-90">
-                          {language === 'vi' ? '(-10%)' : language === 'en' ? '(-10%)' : '(-10%)'}
+                          {'(-10%)'}
                         </span>
                       ) : null}
                     </button>
@@ -641,11 +617,11 @@ const ProductDetail = () => {
                       if (!Number.isFinite(next) || next <= 0) return;
                       setRentDuration(next);
                     }}
-                    placeholder={language === 'vi' ? 'Hoặc nhập số ngày khác...' : language === 'en' ? 'Or enter another number of days...' : '또는 다른 일수를 입력...'}
+                    placeholder={t('interface.customDays')}
                     className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#b8465f]/20 focus:border-[#b8465f] text-sm"
                   />
                   <span className="text-sm text-gray-500">
-                    {language === 'vi' ? 'ngày' : language === 'en' ? 'days' : '일'}
+                    {t('common.days')}
                   </span>
                 </div>
               </div>
@@ -663,7 +639,7 @@ const ProductDetail = () => {
                       <span className="text-gray-700 font-medium">{t('cart.pickupTime')}:</span>
                       <span className="text-gray-900 font-semibold">
                         {DEFAULT_PICKUP_TIME} - {rentStartDate.toLocaleDateString(
-                          language === 'vi' ? 'vi-VN' : language === 'en' ? 'en-US' : 'ko-KR'
+                          t('interface.locale')
                         )}
                       </span>
                     </div>
@@ -671,7 +647,7 @@ const ProductDetail = () => {
                       <span className="text-gray-700 font-medium">{t('cart.returnTime')}:</span>
                       <span className="text-gray-900 font-semibold">
                         {DEFAULT_RETURN_TIME} - {returnDate.toLocaleDateString(
-                          language === 'vi' ? 'vi-VN' : language === 'en' ? 'en-US' : 'ko-KR'
+                          t('interface.locale')
                         )}
                       </span>
                     </div>
@@ -692,14 +668,10 @@ const ProductDetail = () => {
                   <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
                   <div className="text-sm text-amber-800">
                     <p className="font-medium mb-1">
-                      {language === 'vi' ? 'Lưu ý:' : language === 'en' ? 'Note:' : '주의:'}
+                      {t('interface.note')}
                     </p>
                     <p>
-                      {language === 'vi' 
-                        ? 'Một số ngày đã được đặt trước. Vui lòng chọn ngày khác hoặc liên hệ để được tư vấn.'
-                        : language === 'en'
-                        ? 'Some dates are already booked. Please select different dates or contact us for assistance.'
-                        : '일부 날짜는 이미 예약되었습니다. 다른 날짜를 선택하거나 상담을 위해 문의하세요.'}
+                      {t('interface.booked')}
                     </p>
                   </div>
                 </div>
@@ -813,11 +785,7 @@ const ProductDetail = () => {
           ) : (
             <div className="max-w-4xl">
               <p className="text-gray-500 italic">
-                {language === 'vi' 
-                  ? 'Chưa có đánh giá nào cho sản phẩm này.'
-                  : language === 'en'
-                  ? 'No reviews yet for this product.'
-                  : '이 제품에 대한 리뷰가 아직 없습니다.'}
+                {t('interface.noReviews')}
               </p>
             </div>
           )}

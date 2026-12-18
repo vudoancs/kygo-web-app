@@ -83,27 +83,23 @@ const Home = () => {
               KYGO PROM
             </h1>
             <p className="text-xl lg:text-2xl xl:text-3xl text-gray-700 mb-4 lg:mb-8">
-              {language === 'vi' ? 'Thuê & Mua Đầm Dạ Hội Cao Cấp' : language === 'en' ? 'Rent & Buy Premium Evening Gowns' : '프리미엄 이브닝 가운 대여 및 구매'}
+              {t('home.hero.subtitle')}
             </p>
             <p className="text-base lg:text-lg text-gray-600 mb-6 lg:mb-8 max-w-xl">
-              {language === 'vi' 
-                ? 'Khám phá bộ sưu tập váy đầm dạ hội sang trọng, thanh lịch. Dịch vụ cho thuê linh hoạt 1-3 ngày với giá ưu đãi.'
-                : language === 'en'
-                ? 'Discover our elegant and luxurious evening gown collection. Flexible rental service for 1-3 days with special prices.'
-                : '우아하고 고급스러운 이브닝 가운 컬렉션을 만나보세요. 특별 가격으로 1-3일 유연한 대여 서비스를 제공합니다.'}
+              {t('home.hero.description')}
             </p>
             <div className="flex gap-3 lg:gap-4">
               <Link
                 href="/products"
                 className="bg-[#b8465f] text-white px-6 lg:px-8 py-2.5 lg:py-3 rounded-lg hover:bg-[#9d3a50] transition-colors flex items-center gap-2 font-medium text-sm lg:text-base"
               >
-                {language === 'vi' ? 'Khám phá ngay' : language === 'en' ? 'Explore Now' : '지금 둘러보기'} <ArrowRight className="w-4 h-4 lg:w-5 lg:h-5" />
+                {t('home.hero.exploreNow')} <ArrowRight className="w-4 h-4 lg:w-5 lg:h-5" />
               </Link>
               <Link
                 href="/products"
                 className="bg-white text-[#b8465f] px-6 lg:px-8 py-2.5 lg:py-3 rounded-lg border-2 border-[#b8465f] hover:bg-rose-50 transition-colors font-medium text-sm lg:text-base"
               >
-                {language === 'vi' ? 'Thuê váy' : language === 'en' ? 'Rent Dress' : '드레스 대여'}
+                {t('home.hero.rentDress')}
               </Link>
             </div>
           </div>
@@ -115,7 +111,7 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">
-              {language === 'vi' ? 'Dịp Mặc' : language === 'en' ? 'Occasions' : '착용 행사'}
+              {t('home.sections.occasions')}
             </h2>
             <div className="w-20 h-1 bg-[#b8465f] mx-auto"></div>
           </div>
@@ -159,7 +155,7 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">
-              {language === 'vi' ? 'Phong Cách' : language === 'en' ? 'Styles' : '스타일'}
+              {t('home.sections.styles')}
             </h2>
             <div className="w-20 h-1 bg-[#b8465f] mx-auto"></div>
           </div>
@@ -204,7 +200,7 @@ const Home = () => {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="text-xl lg:text-3xl font-bold text-gray-900">
-                {language === 'vi' ? 'Hàng Mới Về' : language === 'en' ? 'New Arrivals' : '신상품'}
+                {t('home.sections.newArrivals')}
               </h2>
             </div>
             <Link href="/products" className="text-[#b8465f] hover:underline flex items-center gap-1 text-sm">
@@ -222,11 +218,7 @@ const Home = () => {
             <QueryErrorCard onRetry={api ? () => void newQuery.refetch() : undefined} />
           ) : newArrivals.length === 0 ? (
             <div className="rounded-lg border border-dashed border-gray-200 bg-white p-6 text-center text-sm text-gray-600">
-              {language === 'vi'
-                ? 'Chưa có sản phẩm được đánh dấu “Hàng mới”.'
-                : language === 'en'
-                  ? 'No products marked as “New arrivals” yet.'
-                  : '신상품으로 표시된 상품이 아직 없습니다.'}
+              {t('interface.emptyNew')}
             </div>
           ) : (
             <>
@@ -315,7 +307,7 @@ const Home = () => {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="text-xl lg:text-3xl font-bold text-gray-900">
-                {language === 'vi' ? 'Xu Hướng Hiện Hành' : language === 'en' ? 'Trending Now' : '인기 상품'}
+                {t('home.sections.trending')}
               </h2>
             </div>
             <Link href="/products" className="text-[#b8465f] hover:underline flex items-center gap-1 text-sm">
@@ -333,11 +325,7 @@ const Home = () => {
             <QueryErrorCard onRetry={api ? () => void featuredQuery.refetch() : undefined} />
           ) : trending.length === 0 ? (
             <div className="rounded-lg border border-dashed border-gray-200 bg-white p-6 text-center text-sm text-gray-600">
-              {language === 'vi'
-                ? 'Chưa có sản phẩm được đánh dấu “Nổi bật”.'
-                : language === 'en'
-                  ? 'No products marked as “Featured” yet.'
-                  : '추천(인기) 상품으로 표시된 상품이 아직 없습니다.'}
+              {t('interface.emptyFeatured')}
             </div>
           ) : (
             <>
@@ -375,11 +363,7 @@ const Home = () => {
               <div className="mb-14">
                 <div className="mb-6 flex items-center justify-between">
                   <h2 className="text-xl font-bold text-gray-900 lg:text-3xl">
-                    {language === 'vi'
-                      ? 'Bí quyết mặc đẹp'
-                      : language === 'en'
-                        ? 'Style tips'
-                        : '스타일 팁'}
+                    {t('interface.tips')}
                   </h2>
                   <Link
                     href={beautyHref}
@@ -464,11 +448,7 @@ const Home = () => {
               <div>
                 <div className="mb-6 flex items-center justify-between">
                   <h2 className="text-xl font-bold text-gray-900 lg:text-3xl">
-                    {language === 'vi'
-                      ? 'Sự kiện & Hoa khôi'
-                      : language === 'en'
-                        ? 'Events & beauty queens'
-                        : '이벤트 & 미인'}
+                    {t('interface.events')}
                   </h2>
                   <Link
                     href={eventsCmsHref}
@@ -560,10 +540,10 @@ const Home = () => {
               <span className="text-2xl">🎀</span>
             </div>
             <h3 className="font-semibold mb-2">
-              {language === 'vi' ? 'Sản phẩm chất lượng cao' : 'High Quality Products'}
+              {t('home.features.quality.title')}
             </h3>
             <p className="text-sm text-gray-600">
-              {language === 'vi' ? '100% váy chính hãng, nhập khẩu' : '100% authentic imported dresses'}
+              {t('home.features.quality.desc')}
             </p>
           </div>
           <div className="text-center">
@@ -571,10 +551,10 @@ const Home = () => {
               <span className="text-2xl">⏰</span>
             </div>
             <h3 className="font-semibold mb-2">
-              {language === 'vi' ? 'Giao hàng nhanh chóng' : 'Fast Delivery'}
+              {t('home.features.delivery.title')}
             </h3>
             <p className="text-sm text-gray-600">
-              {language === 'vi' ? 'Giao hàng toàn quốc, nhanh trong ngày' : 'Nationwide delivery, same-day service'}
+              {t('home.features.delivery.desc')}
             </p>
           </div>
           <div className="text-center">
@@ -582,10 +562,10 @@ const Home = () => {
               <span className="text-2xl">💎</span>
             </div>
             <h3 className="font-semibold mb-2">
-              {language === 'vi' ? 'Giá cả hợp lý' : 'Affordable Prices'}
+              {t('home.features.price.title')}
             </h3>
             <p className="text-sm text-gray-600">
-              {language === 'vi' ? 'Cho thuê từ 1-3 ngày với giá ưu đãi' : 'Rent for 1-3 days with special prices'}
+              {t('home.features.price.desc')}
             </p>
           </div>
           <div className="text-center">
@@ -593,10 +573,10 @@ const Home = () => {
               <span className="text-2xl">🤝</span>
             </div>
             <h3 className="font-semibold mb-2">
-              {language === 'vi' ? 'Hỗ trợ tận tâm' : 'Dedicated Support'}
+              {t('home.features.support.title')}
             </h3>
             <p className="text-sm text-gray-600">
-              {language === 'vi' ? 'Tư vấn nhiệt tình, chuyên nghiệp' : 'Enthusiastic, professional consultation'}
+              {t('home.features.support.desc')}
             </p>
           </div>
         </div>

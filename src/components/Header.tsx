@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search, User, ShoppingBag, ChevronDown, Menu, X, Globe } from 'lucide-react';
 import { useAppContext } from '@/modules/app-state';
-import { useLanguage } from '../contexts/LanguageContext';
+import { languages, useLanguage } from '../contexts/LanguageContext';
 import { isPublicApiConfigured } from '@/libs/env';
 import { useWebCategoriesQuery } from '@/hooks/use-web-categories-query';
 import {
@@ -30,7 +30,7 @@ const Header = () => {
 
   const menuItems: HeaderMenuItem[] = useMemo(() => {
     const home: HeaderMenuItem = { key: 'home', label: t('nav.home'), path: '/' };
-    const tail = getStaticTailMenu(language);
+    const tail = getStaticTailMenu(t);
     const tree = categoriesQuery.data?.tree;
     if (isPublicApiConfigured() && Array.isArray(tree) && tree.length > 0) {
       const categories = insertOnPromotionMenuItem(
@@ -39,8 +39,8 @@ const Header = () => {
       );
       return [home, ...categories, ...tail];
     }
-    return getFallbackHeaderMenu(language, t);
-  }, [language, t, categoriesQuery.data?.tree]);
+    return getFallbackHeaderMenu(t);
+  }, [t, categoriesQuery.data?.tree]);
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -107,7 +107,7 @@ const Header = () => {
             <button
               onClick={() => setSearchOpen(!searchOpen)}
               className="text-gray-700 hover:text-[#b8465f] transition-colors"
-              aria-label="Search"
+              aria-label={t('common.search')}
             >
               <Search className="w-5 h-5" />
             </button>
@@ -116,7 +116,7 @@ const Header = () => {
             <button
               onClick={() => (user ? router.push('/my-orders') : router.push('/login'))}
               className="hidden lg:block text-gray-700 hover:text-[#b8465f] transition-colors"
-              aria-label="User account"
+              aria-label={t('nav.myAccount')}
               title={user?.name || undefined}
             >
               {user?.avatar ? (
@@ -136,7 +136,7 @@ const Header = () => {
             <button
               onClick={() => router.push('/cart')}
               className="text-gray-700 hover:text-[#b8465f] transition-colors relative"
-              aria-label="Shopping cart"
+              aria-label={t('nav.cart')}
             >
               <ShoppingBag className="w-5 h-5" />
               {cart.length > 0 && (
@@ -154,7 +154,7 @@ const Header = () => {
               >
                 <Globe className="w-5 h-5" />
                 <span className="font-medium text-sm uppercase">
-                  {language === 'vi' ? 'VI' : language === 'en' ? 'EN' : 'KO'}
+                  {language.toUpperCase()}
                 </span>
               </button>
 
@@ -165,39 +165,21 @@ const Header = () => {
                     onClick={() => setLanguageDropdownOpen(false)}
                   />
                   <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
-                    <button
-                      onClick={() => {
-                        setLanguage('vi');
-                        setLanguageDropdownOpen(false);
-                      }}
-                      className={`w-full text-left px-4 py-2 hover:bg-gray-50 transition-colors ${
-                        language === 'vi' ? 'text-[#b8465f] bg-rose-50 font-medium' : 'text-gray-700'
-                      }`}
-                    >
-                      Tiếng Việt
-                    </button>
-                    <button
-                      onClick={() => {
-                        setLanguage('en');
-                        setLanguageDropdownOpen(false);
-                      }}
-                      className={`w-full text-left px-4 py-2 hover:bg-gray-50 transition-colors ${
-                        language === 'en' ? 'text-[#b8465f] bg-rose-50 font-medium' : 'text-gray-700'
-                      }`}
-                    >
-                      English
-                    </button>
-                    <button
-                      onClick={() => {
-                        setLanguage('ko');
-                        setLanguageDropdownOpen(false);
-                      }}
-                      className={`w-full text-left px-4 py-2 hover:bg-gray-50 transition-colors ${
-                        language === 'ko' ? 'text-[#b8465f] bg-rose-50 font-medium' : 'text-gray-700'
-                      }`}
-                    >
-                      한국어
-                    </button>
+                    {languages.map(({ code, name }) => (
+                      <button
+                        key={code}
+                        lang={code}
+                        onClick={() => {
+                          setLanguage(code);
+                          setLanguageDropdownOpen(false);
+                        }}
+                        className={`w-full text-left px-4 py-2 hover:bg-gray-50 transition-colors ${
+                          language === code ? 'text-[#b8465f] bg-rose-50 font-medium' : 'text-gray-700'
+                        }`}
+                      >
+                        {name}
+                      </button>
+                    ))}
                   </div>
                 </>
               )}
@@ -210,7 +192,7 @@ const Header = () => {
           <div className="py-4 border-t border-gray-100">
             <input
               type="text"
-              placeholder={language === 'vi' ? 'Tìm kiếm sản phẩm...' : language === 'en' ? 'Search products...' : '제품 검색...'}
+              placeholder={t('interface.search')}
               className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#b8465f]/20 focus:border-[#b8465f]"
               autoFocus
             />
