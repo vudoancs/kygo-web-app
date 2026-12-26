@@ -8,7 +8,7 @@ export type ProductListingSortKey =
   | 'price-asc'
   | 'price-desc';
 
-export const DEFAULT_PRODUCT_LISTING_SORT: ProductListingSortKey = 'code-desc';
+export const DEFAULT_PRODUCT_LISTING_SORT: ProductListingSortKey = 'newest';
 
 export function mapListingSortToApiParams(
   sortBy: ProductListingSortKey,
